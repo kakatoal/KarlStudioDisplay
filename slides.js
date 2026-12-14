@@ -12,6 +12,7 @@ window.DISPLAY_CONFIG = {
   brand: "KARL STUDIO",       // 左上角品牌名
   collection: "2077 Collection", // 右下角系列名
   qr: "assets/qr.png",        // 右下角二维码图片；不要二维码就写 ""
+  qrLabel: "Scan here",       // 二维码上方的小字
   background: "#ccc279",      // 背景色（照片已统一校正到这个底色）
   seconds: 8,                 // 每张停留秒数
 

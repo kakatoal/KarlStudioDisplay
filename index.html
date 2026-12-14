@@ -122,6 +122,14 @@
     image-rendering: pixelated;
   }
 
+  .qr-label {
+    position: absolute; z-index: 5; right: 96px; bottom: 368px;
+    width: 200px; text-align: center;
+    font: 600 24px/1 var(--sans); letter-spacing: 0.24em; text-transform: uppercase;
+    text-indent: 0.24em; /* 抵消末尾字距，保持居中 */
+    color: var(--accent);
+  }
+
   /* ---------- 底部：左品牌 · 右系列 ---------- */
   .brand {
     position: absolute; z-index: 5; left: 96px; bottom: 88px;
@@ -145,6 +153,7 @@
   <div id="slides"></div>
   <div class="brand" id="brand"></div>
   <div class="collection" id="collection"></div>
+  <div class="qr-label" id="qr-label"></div>
   <img class="qr" id="qr" src="assets/qr.png" alt="">
 </div>
 <div class="hint" id="hint">Click or press F for fullscreen · ← → to switch · Space to pause</div>
@@ -163,7 +172,8 @@
   stage.style.setProperty("--dur", dur + "ms");
   document.getElementById("brand").textContent = cfg.brand || "";
   document.getElementById("collection").textContent = cfg.collection || "";
-  if (cfg.qr === "") document.getElementById("qr").remove();
+  document.getElementById("qr-label").textContent = cfg.qrLabel || "";
+  if (cfg.qr === "") { document.getElementById("qr").remove(); document.getElementById("qr-label").remove(); }
   else if (cfg.qr) document.getElementById("qr").src = cfg.qr;
   if (cfg.background) {
     document.documentElement.style.setProperty("--bg", cfg.background);
