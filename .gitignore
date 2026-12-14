@@ -1,0 +1,5 @@
+# 原始渲染图不上传，只上传 photos/matched/ 里统一过底色的版本
+photos/*.png
+photos/*.jpg
+# 证书图片
+/*.jpg

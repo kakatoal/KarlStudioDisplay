@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -68,7 +68,7 @@
 
   /* ---------- 文字层：照片下方 ---------- */
   .copy {
-    position: absolute; left: 96px; right: 96px; bottom: 180px;
+    position: absolute; left: 96px; right: 336px; bottom: 180px; /* 右边留给二维码 */
     display: flex; flex-direction: column; gap: 24px;
   }
   .tag {
@@ -115,6 +115,13 @@
   @keyframes reveal { to { transform: translateY(0); } }
   @keyframes grow   { to { width: 72px; } }
 
+  /* ---------- 右下角二维码 ---------- */
+  .qr {
+    position: absolute; z-index: 5; right: 96px; bottom: 150px;
+    width: 200px; height: 200px;
+    image-rendering: pixelated;
+  }
+
   /* ---------- 底部：左品牌 · 右系列 ---------- */
   .brand {
     position: absolute; z-index: 5; left: 96px; bottom: 88px;
@@ -138,6 +145,7 @@
   <div id="slides"></div>
   <div class="brand" id="brand"></div>
   <div class="collection" id="collection"></div>
+  <img class="qr" id="qr" src="assets/qr.png" alt="">
 </div>
 <div class="hint" id="hint">Click or press F for fullscreen · ← → to switch · Space to pause</div>
 
@@ -155,6 +163,8 @@
   stage.style.setProperty("--dur", dur + "ms");
   document.getElementById("brand").textContent = cfg.brand || "";
   document.getElementById("collection").textContent = cfg.collection || "";
+  if (cfg.qr === "") document.getElementById("qr").remove();
+  else if (cfg.qr) document.getElementById("qr").src = cfg.qr;
   if (cfg.background) {
     document.documentElement.style.setProperty("--bg", cfg.background);
   }
